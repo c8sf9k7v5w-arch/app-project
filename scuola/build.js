@@ -5,8 +5,8 @@ const OUT = process.argv[2] || "deck.pptx";
 
 const THEME = {
   name: "Induzione",
-  headFontFace: "Cambria",
-  bodyFontFace: "Calibri",
+  headFontFace: "Georgia",
+  bodyFontFace: "Arial",
   colors: {
     dk1: "0B1D3A", lt1: "FFFFFF", dk2: "3A4A63", lt2: "EEF3F8",
     accent1: "D9822B", accent2: "1FA3D1", accent3: "E63946", accent4: "2A9D8F",
@@ -20,7 +20,7 @@ pres.layout = "LAYOUT_16x9"; // 10 x 5.625
 pres.title = "Applicazioni dell'induzione elettromagnetica";
 pres.subject = "Il salvavita, il microfono e la chitarra elettrica";
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
-const C = pres.SchemeColor;
+const C = { text1: H.dk1, text2: H.dk2, background1: H.lt1, background2: H.lt2, accent1: H.accent1, accent2: H.accent2, accent3: H.accent3, accent4: H.accent4, accent5: H.accent5, accent6: H.accent6 };
 
 // ---------- registro animazioni (post-processate in animate.py) ----------
 const ANIM = [];
@@ -29,45 +29,42 @@ function wrap(s) {
   for (const [m, idx] of [["addShape", 1], ["addText", 1], ["addChart", 2], ["addTable", 1]]) {
     const orig = s[m].bind(s);
     s[m] = (...a) => {
+      if (m === "addText" && a[1] && a[1].placeholder) {
+        const ph = PH[s._master][a[1].placeholder];
+        return orig(a[0], Object.assign({ isTextBox: true, margin: 0, align: "left", fontFace: "Arial", objectName: "Titolo " + a[1].placeholder }, ph));
+      }
       const o = a[idx];
       if (o && !o.placeholder && grp) { if (!o.objectName) o.objectName = "Elemento " + (++uid); grp.names.push(o.objectName); }
       return orig(...a);
     };
   }
 }
-function newSlide(opts, transition = "push") { const s = pres.addSlide(opts); cur = { transition, groups: [], loops: [] }; ANIM.push(cur); grp = null; wrap(s); return s; }
+function newSlide(opts, transition = "push") {
+  const s = pres.addSlide(opts);
+  s._master = opts.masterName;
+  s.background = { color: BG[opts.masterName] };
+  if (opts.masterName !== "TITOLO") s.slideNumber = { x: 9.2, y: 5.2, w: 0.5, h: 0.3, fontSize: 10, color: H.accent5, fontFace: "Arial", align: "right" };
+  if (opts.masterName === "CONTENUTO") s.addText("Induzione elettromagnetica · Salvavita, microfono, chitarra", { x: 0.5, y: 5.2, w: 6, h: 0.3, fontSize: 10, color: H.accent5, margin: 0, fontFace: "Arial", isTextBox: true, objectName: "Piè di pagina" }); cur = { transition, groups: [], loops: [] }; ANIM.push(cur); grp = null; wrap(s); return s; }
 function step(eff = "float", gap) { grp = { eff, names: [], gap }; cur.groups.push(grp); }
 function stopAnim() { grp = null; }
 function addLoop(type, names, extra = {}) { cur.loops.push(Object.assign({ type, names }, extra)); }
 
-// ---------- Layouts ----------
-pres.defineSlideMaster({
-  title: "TITOLO",
-  background: { color: H.dk1 },
-  objects: [
-    { placeholder: { options: { name: "title", type: "title", align: "left", x: 0.6, y: 1.3, w: 8.8, h: 1.5, fontSize: 38, bold: true, color: C.background1, valign: "bottom", margin: 0 }, text: "Titolo" } },
-    { placeholder: { options: { name: "body", type: "body", x: 0.6, y: 3.0, w: 8.8, h: 1.0, fontSize: 20, color: C.accent6, valign: "top", margin: 0 }, text: "Sottotitolo" } },
-  ],
-});
-pres.defineSlideMaster({
-  title: "SEZIONE",
-  background: { color: H.dk1 },
-  objects: [
-    { placeholder: { options: { name: "body", type: "body", x: 0.6, y: 1.4, w: 3, h: 0.6, fontSize: 18, color: C.accent6, bold: true, margin: 0 }, text: "Parte" } },
-    { placeholder: { options: { name: "title", type: "title", align: "left", x: 0.6, y: 2.0, w: 8.8, h: 1.0, fontSize: 40, bold: true, color: C.background1, margin: 0 }, text: "Sezione" } },
-  ],
-  slideNumber: { x: 9.2, y: 5.2, w: 0.5, h: 0.3, fontSize: 10, color: H.accent5, align: "right" },
-});
-pres.defineSlideMaster({
-  title: "CONTENUTO",
-  background: { color: H.lt1 },
-  objects: [
-    { placeholder: { options: { name: "title", type: "title", align: "left", x: 0.5, y: 0.3, w: 9, h: 0.7, fontSize: 28, bold: true, color: C.text1, valign: "middle", margin: 0 }, text: "Titolo" } },
-    { text: { text: "Induzione elettromagnetica · Salvavita, microfono, chitarra", options: { x: 0.5, y: 5.2, w: 6, h: 0.3, fontSize: 10, color: H.accent5, margin: 0 } } },
-  ],
-  slideNumber: { x: 9.2, y: 5.2, w: 0.5, h: 0.3, fontSize: 10, color: H.accent5, align: "right" },
-});
-
+// ---------- Layouts (solo sfondo: titoli e numeri sono caselle di testo, per compatibilità con Keynote) ----------
+const BG = { TITOLO: H.dk1, SEZIONE: H.dk1, CONTENUTO: H.lt1 };
+for (const t of Object.keys(BG)) pres.defineSlideMaster({ title: t, background: { color: BG[t] } });
+const PH = {
+  TITOLO: {
+    title: { x: 0.6, y: 1.3, w: 8.8, h: 1.5, fontSize: 38, bold: true, color: H.lt1, valign: "bottom", fontFace: "Georgia" },
+    body: { x: 0.6, y: 3.0, w: 8.8, h: 0.6, fontSize: 20, color: H.accent6, valign: "top" },
+  },
+  SEZIONE: {
+    body: { x: 0.6, y: 1.4, w: 3, h: 0.5, fontSize: 18, color: H.accent6, bold: true, valign: "top" },
+    title: { x: 0.6, y: 2.0, w: 8.8, h: 1.0, fontSize: 40, bold: true, color: H.lt1, valign: "middle", fontFace: "Georgia" },
+  },
+  CONTENUTO: {
+    title: { x: 0.5, y: 0.3, w: 9, h: 0.7, fontSize: 28, bold: true, color: H.dk1, valign: "middle", fontFace: "Georgia" },
+  },
+};
 // ---------- helpers ----------
 const shadow = () => ({ type: "outer", blur: 6, offset: 2, angle: 90, color: "000000", opacity: 0.15 });
 function card(s, x, y, w, h, name, fill = C.background2) {
@@ -75,14 +72,18 @@ function card(s, x, y, w, h, name, fill = C.background2) {
 }
 function badge(s, x, y, d, label, fill, name) {
   s.addShape(pres.shapes.OVAL, { x, y, w: d, h: d, fill: { color: fill }, line: { color: fill }, objectName: name });
-  s.addText(label, { x, y, w: d, h: d, align: "center", valign: "middle", fontSize: d > 0.6 ? 20 : 14, bold: true, color: C.background1, margin: 0, isTextBox: true, objectName: name + " testo" });
+  s.addText(label, { x, y, w: d, h: d, align: "center", valign: "middle", fontSize: d > 0.6 ? 20 : 14, fontFace: "Arial", bold: true, color: C.background1, margin: 0, isTextBox: true, objectName: name + " testo" });
 }
-function txt(s, text, o) { s.addText(text, Object.assign({ isTextBox: true, margin: 0, color: C.text1, fontSize: 14, valign: "top" }, o)); }
+function sub(str) { // "I₁" -> runs con pedice vero (i caratteri ₁₂ mancano in molti font)
+  const out = []; str.split(/([₁₂])/).forEach((p) => { if (!p) return; if (p === "₁" || p === "₂") out.push({ text: p === "₁" ? "1" : "2", options: { subscript: true } }); else out.push({ text: p }); });
+  return out;
+}
+function txt(s, text, o) { s.addText(typeof text === "string" && /[₁₂]/.test(text) ? sub(text) : text, Object.assign({ isTextBox: true, margin: 0, color: C.text1, fontSize: 14, valign: "top", fontFace: "Arial" }, o)); }
 function arrow(s, x1, y1, x2, y2, color, name, w = 2) {
   s.addShape(pres.shapes.LINE, { x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(x2 - x1), h: Math.abs(y2 - y1), flipH: x2 < x1, flipV: y2 < y1, line: { color, width: w, endArrowType: "triangle" }, objectName: name });
 }
 function coil(s, x, y, n, w, h, name, seq = false) {
-  for (let i = 0; i < n; i++) if (seq) step("fade", 150), s.addShape(pres.shapes.OVAL, { x: x + i * (w / n) * 0.75, y, w: w / n * 1.4, h, fill: { color: H.lt1, transparency: 100 }, line: { color: C.accent1, width: 2.5 }, objectName: `${name} spira ${i + 1}` }); else s.addShape(pres.shapes.OVAL, { x: x + i * (w / n) * 0.75, y, w: w / n * 1.4, h, fill: { color: H.lt1, transparency: 100 }, line: { color: C.accent1, width: 2.5 }, objectName: `${name} spira ${i + 1}` });
+  for (let i = 0; i < n; i++) if (seq) step("fade", 150), s.addShape(pres.shapes.OVAL, { x: x + i * (w / n) * 0.75, y, w: w / n * 1.4, h, fill: { type: "none" }, line: { color: C.accent1, width: 2.5 }, objectName: `${name} spira ${i + 1}` }); else s.addShape(pres.shapes.OVAL, { x: x + i * (w / n) * 0.75, y, w: w / n * 1.4, h, fill: { type: "none" }, line: { color: C.accent1, width: 2.5 }, objectName: `${name} spira ${i + 1}` });
 }
 
 // ================= SLIDE 1: titolo =================
@@ -98,7 +99,7 @@ s.addNotes("Buongiorno a tutti. Oggi vi presento tre oggetti che usiamo ogni gio
 
 // ================= SLIDE 2: principio =================
 s = newSlide({ masterName: "CONTENUTO", sectionTitle: "Introduzione" });
-s.addText("Il principio: un flusso che cambia genera corrente", { placeholder: "title" });
+s.addText("Il principio dell'induzione", { placeholder: "title" });
 // schema magnete -> bobina -> galvanometro
 step("float");
 card(s, 0.5, 1.25, 4.6, 3.7, "Schema esperimento Faraday", C.background2);
@@ -117,7 +118,7 @@ badge(s, 3.1, 4.05, 0.5, "G", C.text1, "Galvanometro");
 txt(s, "l'ago si sposta!", { x: 2.6, y: 4.6, w: 2.2, h: 0.3, fontSize: 12, color: C.text2, align: "center" });
 // formula
 step("zoom");
-txt(s, "Legge di Faraday-Neumann-Lenz", { x: 5.5, y: 1.25, w: 4, h: 0.4, fontSize: 18, bold: true, fontFace: THEME.headFontFace });
+txt(s, "Legge di Faraday-Neumann-Lenz", { x: 5.5, y: 1.25, w: 4, h: 0.4, fontSize: 15, bold: true, fontFace: THEME.headFontFace });
 card(s, 5.5, 1.75, 4.0, 1.0, "Box formula", C.text1);
 txt(s, "f.e.m. = − ΔΦ / Δt", { x: 5.5, y: 1.75, w: 4.0, h: 1.0, align: "center", valign: "middle", fontSize: 28, bold: true, color: C.background1 });
 step("float");
@@ -147,8 +148,8 @@ tre.forEach(([n, t, d, col], i) => {
   step("float");
   card(s, x, 1.3, 2.8, 3.5, "Card " + t);
   badge(s, x + 0.3, 1.55, 0.7, n, col, "Numero " + t);
-  txt(s, t, { x: x + 0.3, y: 2.45, w: 2.3, h: 0.45, fontSize: 18, bold: true, fontFace: THEME.headFontFace });
-  txt(s, d, { x: x + 0.3, y: 2.95, w: 2.3, h: 1.7, fontSize: 14, color: C.text2 });
+  txt(s, t, { x: x + 0.3, y: 2.4, w: 2.3, h: 0.7, valign: "bottom", fontSize: 16, bold: true, fontFace: THEME.headFontFace });
+  txt(s, d, { x: x + 0.3, y: 3.2, w: 2.3, h: 1.5, fontSize: 14, color: C.text2 });
 });
 s.addNotes("I tre oggetti che vedremo sembrano diversissimi: uno ci protegge dalla scossa, uno trasforma la voce in segnale elettrico, uno trasforma la vibrazione di una corda in musica. Ma in tutti e tre c'è una bobina in cui il flusso magnetico cambia, e quindi si genera una forza elettromotrice. Cambia solo cosa fa variare il flusso.");
 
@@ -188,12 +189,13 @@ s = newSlide({ masterName: "CONTENUTO", sectionTitle: "Il salvavita" });
 s.addText("Come funziona: il toroide", { placeholder: "title" });
 step("float");
 card(s, 0.5, 1.25, 4.8, 3.7, "Schema toroide");
-s.addShape(pres.shapes.DONUT, { x: 1.95, y: 1.75, w: 1.9, h: 1.9, fill: { color: C.text2 }, line: { color: C.text2 }, adjustPoint: 0.22, objectName: "Toroide di ferro" });
+s.addShape(pres.shapes.OVAL, { x: 1.95, y: 1.75, w: 1.9, h: 1.9, fill: { color: C.text2 }, line: { color: C.text2 }, objectName: "Toroide di ferro" });
+s.addShape(pres.shapes.OVAL, { x: 2.45, y: 2.25, w: 0.9, h: 0.9, fill: { color: C.background2 }, line: { color: C.background2 }, objectName: "Foro del toroide" });
 // fili
 s.addShape(pres.shapes.LINE, { x: 0.8, y: 2.45, w: 4.2, h: 0, line: { color: C.accent3, width: 3, endArrowType: "triangle" }, objectName: "Filo fase" });
-s.addShape(pres.shapes.LINE, { x: 0.8, y: 2.95, w: 4.2, h: 0, flipH: true, line: { color: C.accent2, width: 3, endArrowType: "triangle" }, objectName: "Filo neutro" });
-txt(s, "Fase  I₁ →", { x: 0.8, y: 2.1, w: 1.3, h: 0.3, fontSize: 12, bold: true, color: C.accent3 });
-txt(s, "← I₂  Neutro", { x: 3.8, y: 3.05, w: 1.3, h: 0.3, fontSize: 12, bold: true, color: C.accent2, align: "right" });
+s.addShape(pres.shapes.LINE, { x: 0.8, y: 2.95, w: 4.2, h: 0, line: { color: C.accent2, width: 3, beginArrowType: "triangle" }, objectName: "Filo neutro" });
+txt(s, "Fase I₁ →", { x: 0.8, y: 2.1, w: 1.3, h: 0.3, fontSize: 12, bold: true, color: C.accent3 });
+txt(s, "← I₂ Neutro", { x: 3.8, y: 3.05, w: 1.3, h: 0.3, fontSize: 12, bold: true, color: C.accent2, align: "right" });
 // bobina di rilevazione e relè
 coil(s, 2.35, 3.85, 4, 0.8, 0.4, "Bobina di rilevazione");
 s.addShape(pres.shapes.LINE, { x: 2.9, y: 3.6, w: 0, h: 0.25, line: { color: C.accent1, width: 2 }, objectName: "Collegamento toroide bobina" });
@@ -226,10 +228,10 @@ step("wipe");
 s.addChart(pres.charts.BAR, [{ name: "Corrente (mA)", labels: ["Soglia di percezione", "Non si riesce a lasciare la presa", "Rischio di arresto respiratorio", "Rischio di fibrillazione cardiaca"], values: [1, 10, 30, 50] }], {
   x: 0.5, y: 1.2, w: 5.6, h: 3.8, barDir: "bar", catAxisOrientation: "maxMin",
   chartColors: [H.accent5, H.accent6, H.accent1, H.accent3],
-  showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: '0" mA"', dataLabelFontSize: 12, dataLabelColor: H.dk1, dataLabelFontFace: "+mn-lt",
-  catAxisLabelColor: H.dk2, catAxisLabelFontSize: 11, catAxisLabelFontFace: "+mn-lt", valAxisHidden: true,
+  showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: '0" mA"', dataLabelFontSize: 12, dataLabelColor: H.dk1, dataLabelFontFace: "Arial",
+  catAxisLabelColor: H.dk2, catAxisLabelFontSize: 11, catAxisLabelFontFace: "Arial", valAxisHidden: true,
   valGridLine: { style: "none" }, catGridLine: { style: "none" }, showLegend: false,
-  showTitle: true, title: "Effetti della corrente sul corpo (valori indicativi)", titleFontSize: 13, titleColor: H.dk1, titleFontFace: "+mn-lt", valAxisMaxVal: 62, objectName: "Grafico effetti corrente",
+  showTitle: true, title: "Effetti della corrente sul corpo (valori indicativi)", titleFontSize: 13, titleColor: H.dk1, titleFontFace: "Arial", valAxisMaxVal: 62, objectName: "Grafico effetti corrente",
 });
 step("zoom");
 card(s, 6.5, 1.3, 3.0, 3.5, "Box tasto test");
@@ -263,7 +265,7 @@ mic.forEach(([t, d, col], i) => {
   step("float");
   card(s, x, 1.4, 2.0, 2.6, "Passo microfono " + t);
   badge(s, x + 0.65, 1.6, 0.7, String(i + 1), col, "Numero passo " + t);
-  txt(s, t, { x: x + 0.15, y: 2.45, w: 1.7, h: 0.4, fontSize: 16, bold: true, align: "center", fontFace: THEME.headFontFace });
+  txt(s, t, { x: x + 0.1, y: 2.45, w: 1.8, h: 0.4, fontSize: 14, bold: true, align: "center", fontFace: THEME.headFontFace });
   txt(s, d, { x: x + 0.15, y: 2.9, w: 1.7, h: 1.0, fontSize: 12, color: C.text2, align: "center" });
   if (i < 3) arrow(s, x + 2.03, 2.7, x + 2.32, 2.7, H.accent1, "Freccia " + (i + 1));
 });
@@ -302,18 +304,19 @@ s.addNotes("Infine la chitarra elettrica, che a differenza di quella classica no
 
 // SLIDE: pickup (schema)
 s = newSlide({ masterName: "CONTENUTO", sectionTitle: "La chitarra elettrica" });
-s.addText("Il pickup: magnete + bobina sotto le corde", { placeholder: "title" });
+s.addText("Il pickup della chitarra", { placeholder: "title" });
 step("float");
 card(s, 0.5, 1.25, 4.6, 3.7, "Schema pickup");
 // corda che vibra
 s.addShape(pres.shapes.LINE, { x: 0.8, y: 1.9, w: 4.0, h: 0, line: { color: C.text2, width: 2 }, objectName: "Corda a riposo" });
-s.addShape(pres.shapes.ARC, { x: 0.8, y: 1.55, w: 4.0, h: 0.7, angleRange: [180, 360], line: { color: C.accent1, width: 2, dashType: "dash" }, fill: { color: H.lt1, transparency: 100 }, objectName: "Corda vibrante" });
+s.addShape(pres.shapes.CUSTOM_GEOMETRY, { x: 0.8, y: 1.55, w: 4.0, h: 0.7, line: { color: C.accent1, width: 2, dashType: "dash" }, fill: { type: "none" }, objectName: "Corda vibrante",
+  points: Array.from({ length: 41 }, (_, k) => ({ x: 4.0 * k / 40, y: 0.35 - 0.35 * Math.sin(Math.PI * k / 40) })) });
 txt(s, "corda d'acciaio che vibra", { x: 0.8, y: 1.3, w: 4.0, h: 0.3, fontSize: 12, color: C.text2, align: "center" });
 // magneti polari
 for (let i = 0; i < 6; i++) {
   s.addShape(pres.shapes.RECTANGLE, { x: 1.15 + i * 0.58, y: 2.6, w: 0.3, h: 0.7, fill: { color: C.accent3 }, line: { color: C.accent3 }, objectName: "Magnete polare " + (i + 1) });
 }
-s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.95, y: 2.5, w: 3.7, h: 0.9, rectRadius: 0.15, fill: { color: H.lt1, transparency: 100 }, line: { color: C.accent1, width: 4 }, objectName: "Bobina pickup" });
+s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.95, y: 2.5, w: 3.7, h: 0.9, rectRadius: 0.15, fill: { type: "none" }, line: { color: C.accent1, width: 4 }, objectName: "Bobina pickup" });
 txt(s, "magneti (uno per corda)", { x: 0.8, y: 3.45, w: 4.0, h: 0.3, fontSize: 12, color: C.accent3, align: "center", bold: true });
 txt(s, "bobina: migliaia di spire di filo di rame sottilissimo", { x: 0.8, y: 3.8, w: 4.0, h: 0.5, fontSize: 12, color: C.accent1, align: "center", bold: true });
 arrow(s, 2.8, 4.35, 2.8, 4.75, H.dk1, "Freccia verso amplificatore");
@@ -342,10 +345,10 @@ for (let i = 0; i <= 80; i++) { const t = i / 80 * 0.04; labels.push((t * 1000).
 step("wipe");
 s.addChart(pres.charts.LINE, [{ name: "Tensione indotta", labels, values: vals }], {
   x: 0.5, y: 1.2, w: 5.4, h: 3.8, chartColors: [H.accent1], lineSize: 2, lineDataSymbol: "none",
-  showTitle: true, title: "Segnale del pickup: corda La (110 Hz) che si smorza", titleFontSize: 13, titleColor: H.dk1, titleFontFace: "+mn-lt",
+  showTitle: true, title: "Segnale del pickup: corda La (110 Hz) che si smorza", titleFontSize: 13, titleColor: H.dk1, titleFontFace: "Arial",
   showCatAxisTitle: true, catAxisTitle: "tempo (ms)", catAxisTitleFontSize: 11, catAxisTitleColor: H.dk2,
   showValAxisTitle: true, valAxisTitle: "tensione (u.a.)", valAxisTitleFontSize: 11, valAxisTitleColor: H.dk2,
-  catAxisLabelColor: H.dk2, valAxisLabelColor: H.dk2, catAxisLabelFontSize: 10, valAxisLabelFontSize: 10, catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-lt",
+  catAxisLabelColor: H.dk2, valAxisLabelColor: H.dk2, catAxisLabelFontSize: 10, valAxisLabelFontSize: 10, catAxisLabelFontFace: "Arial", valAxisLabelFontFace: "Arial",
   catAxisLabelFrequency: 20, valGridLine: { color: "E2E8F0", size: 0.5 }, catGridLine: { style: "none" }, showLegend: false, valAxisLabelFormatCode: "0.0", objectName: "Grafico segnale pickup",
 });
 const curio = [
@@ -373,14 +376,14 @@ const rows = [
   [{ text: "A cosa serve", options: { bold: true } }, "Staccare la corrente e salvare vite", "Trasformare il suono in segnale", "Trasformare la vibrazione in musica"],
 ];
 step("fade");
-s.addTable(rows, { x: 0.5, y: 1.3, w: 9.0, colW: [2.1, 2.3, 2.3, 2.3], fontSize: 13, color: H.dk1, border: { type: "solid", pt: 0.75, color: "D5DDE8" }, fill: { color: H.lt2 }, valign: "middle", rowH: [0.45, 0.85, 0.65, 0.85], margin: 0.08, objectName: "Tabella confronto" });
+s.addTable(rows, { x: 0.5, y: 1.3, w: 9.0, colW: [2.1, 2.3, 2.3, 2.3], fontSize: 13, fontFace: "Arial", color: H.dk1, border: { type: "solid", pt: 0.75, color: "D5DDE8" }, fill: { color: H.lt2 }, valign: "middle", rowH: [0.45, 0.85, 0.65, 0.85], margin: 0.08, objectName: "Tabella confronto" });
 step("zoom");
 txt(s, "In tutti e tre: un flusso magnetico che cambia nel tempo → una forza elettromotrice indotta", { x: 0.5, y: 4.55, w: 9.0, h: 0.45, fontSize: 15, bold: true, color: C.accent1 });
 s.addNotes("Riassumendo in una tabella: in tutti e tre i casi c'è una bobina e un flusso magnetico che cambia. Nel salvavita il flusso nasce dalla differenza tra le correnti, nel microfono dal movimento della bobina, nella chitarra dalla vibrazione della corda. Il risultato è sempre una forza elettromotrice indotta, ma usata per scopi completamente diversi.");
 
 // SLIDE: esperimento
 s = newSlide({ masterName: "CONTENUTO", sectionTitle: "Conclusione" });
-s.addText("Esperimento in classe: induciamo una corrente", { placeholder: "title" });
+s.addText("Esperimento: induciamo una corrente", { placeholder: "title" });
 step("float");
 card(s, 0.5, 1.3, 3.4, 3.6, "Box materiali");
 txt(s, "Materiale", { x: 0.75, y: 1.5, w: 3.0, h: 0.4, fontSize: 18, bold: true, fontFace: THEME.headFontFace });

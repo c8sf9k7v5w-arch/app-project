@@ -3,7 +3,16 @@ Uso: python animate.py deck.pptx   (legge deck.pptx.anim.json)"""
 import json, re, sys, zipfile, shutil, os
 
 src = sys.argv[1]
+KEYNOTE = len(sys.argv) > 2 and sys.argv[2] == "keynote"
 spec = json.load(open(src + ".anim.json"))
+if KEYNOTE:  # solo effetti che Keynote importa in modo affidabile
+    for sl in spec:
+        if sl["transition"] in ("vortex", "ripple"):
+            sl["transition"] = "fade"
+        for g in sl["groups"]:
+            if g["eff"] in ("float", "zoom"):
+                g["eff"] = "fade"
+        sl["loops"] = []
 
 MC = 'xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"'
 P14 = 'xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main"'
@@ -137,6 +146,8 @@ with zipfile.ZipFile(src) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED
             assert "<p:transition" not in xml and "<p:timing" not in xml
             xml = xml.replace("</p:sld>", add + "</p:sld>")
             data = xml.encode("utf8")
+        if item.filename.startswith("ppt/") and item.filename.endswith(".xml"):
+            data = data.replace(b'typeface="Calibri"', b'typeface="Arial"')
         zout.writestr(item, data)
 shutil.move(tmp, src)
 print("animazioni aggiunte a", len(spec), "slide")
