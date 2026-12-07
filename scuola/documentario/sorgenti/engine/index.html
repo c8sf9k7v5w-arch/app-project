@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Bebas; src: url(../fonts/BebasNeue.ttf); }
+@font-face { font-family: Inter; src: url(../fonts/Inter.ttf); font-weight: 100 900; }
+@font-face { font-family: Playfair; src: url(../fonts/Playfair.ttf); font-weight: 400 900; }
+@font-face { font-family: Playfair; src: url(../fonts/PlayfairItalic.ttf); font-style: italic; font-weight: 400 900; }
+@font-face { font-family: Mono; src: url(../fonts/JetBrainsMono.ttf); font-weight: 100 800; }
+html, body { margin: 0; background: #000; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #05070c; font-family: Inter, sans-serif; color: #fff; }
+.shot { position: absolute; inset: 0; overflow: hidden; will-change: opacity, transform; }
+.fill { position: absolute; inset: 0; }
+.ph { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
+.grade { position: absolute; inset: 0; pointer-events: none; }
+svg { position: absolute; left: 0; top: 0; }
+.lbl { position: absolute; text-shadow: 0 2px 14px rgba(0,0,0,.85), 0 0 3px rgba(0,0,0,.6); font-family: Mono; font-size: 26px; letter-spacing: .18em; text-transform: uppercase; color: #fff; }
+.lbl b { display: block; font-family: Bebas; font-size: 72px; letter-spacing: .04em; font-weight: 400; line-height: 1; margin-top: 6px; }
+.lbl .bar { display: block; height: 3px; background: #F2994A; margin: 10px 0; transform-origin: 0 50%; }
+.kin { position: absolute; font-family: Playfair; font-style: italic; color: #fff; line-height: 1.25; }
+.kin span { display: inline-block; white-space: pre; }
+#sub { position: absolute; left: 50%; bottom: 58px; transform: translateX(-50%); max-width: 1500px; text-align: center; font-family: Inter; font-weight: 600;
+       font-size: 38px; line-height: 1.32; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.9), 0 0 2px #000; z-index: 50; }
+#sub span { background: rgba(0,0,0,.45); padding: 4px 16px; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+#hud { position: absolute; left: 64px; top: 52px; z-index: 50; font-family: Mono; font-size: 22px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.75); }
+#hud i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #F2994A; margin-right: 14px; box-shadow: 0 0 12px #F2994A; vertical-align: 2px; }
+#grain { position: absolute; inset: -120px; z-index: 40; mix-blend-mode: overlay; opacity: .55; pointer-events: none; background-size: 384px 384px; }
+#vig { position: absolute; inset: 0; z-index: 41; pointer-events: none; background: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+#leak { position: absolute; inset: 0; z-index: 42; pointer-events: none; mix-blend-mode: screen; }
+#flash { position: absolute; inset: 0; z-index: 60; background: #fff; opacity: 0; pointer-events: none; }
+#bars { position: absolute; inset: 0; z-index: 45; pointer-events: none; }
+#bars div { position: absolute; left: 0; right: 0; height: 0; background: #000; }
+#black { position: absolute; inset: 0; z-index: 70; background: #000; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="scenes"></div>
+  <div id="grain"></div><div id="vig"></div><div id="leak"></div>
+  <div id="bars"><div id="barT" style="top:0"></div><div id="barB" style="bottom:0"></div></div>
+  <div id="hud"></div><div id="sub"></div><div id="flash"></div><div id="black"></div>
+</div>
+<script src="../timeline.js"></script>
+<script src="clips.js"></script>
+<script src="engine.js"></script>
+<script src="diagrams.js"></script>
+<script src="scenes.js"></script>
+</body>
+</html>
