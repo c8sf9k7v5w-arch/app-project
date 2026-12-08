@@ -48,6 +48,6 @@ collegando ogni esempio alla legge di Faraday-Neumann. Questo documento contiene
 <h2>Fonti e licenze</h2>
 <p><b>Filmato d'archivio:</b> “Electromagnetism”, Carpenter-Goldman Laboratories, Prelinger Archives su Internet Archive — pubblico dominio.</p>
 <p><b>Fotografie</b> (tutte con licenza libera; nel video sono state modificate con ritagli, correzione del colore ed effetti):</p><ul>{cred}</ul>
-<p><b>Narrazione:</b> voce sintetica italiana (Piper TTS, voce “Paola”). <b>Musica ed effetti sonori:</b> generati appositamente per il video. <b>Caratteri:</b> Bebas Neue, Inter, Playfair Display, JetBrains Mono (SIL Open Font License). Schemi animati e grafica realizzati appositamente.</p>
+<p><b>Voce narrante:</b> Maurizio Montini. <b>Musica ed effetti sonori:</b> generati appositamente per il video. <b>Caratteri:</b> Bebas Neue, Inter, Playfair Display, JetBrains Mono (SIL Open Font License). Schemi animati e grafica realizzati appositamente.</p>
 </body></html>"""
 open(f"{R}/out/scheda.html", "w").write(page)

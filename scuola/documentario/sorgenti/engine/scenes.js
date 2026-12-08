@@ -200,7 +200,7 @@ scene("coda", (L, E, tl) => [
     const rows = [
       ["t", "INDUZIONE"], ["s", "Il salvavita, il microfono e la chitarra elettrica"], ["g", ""],
       ["h", "Elaborato di Fisica"], ["p", "Maurizio Montini · classe 5ª G"], ["p", "8 dicembre 2026"], ["g", ""],
-      ["h", "Narrazione"], ["p", "Voce sintetica italiana (Piper TTS, voce “Paola”)"], ["g", ""],
+      ["h", "Voce narrante"], ["p", "Maurizio Montini"], ["g", ""],
       ["h", "Musica ed effetti sonori"], ["p", "Composti e generati appositamente per questo video"], ["g", ""],
       ["h", "Filmato d'epoca"], ["p", "“Electromagnetism”, Carpenter-Goldman Laboratories"], ["p", "Prelinger Archives · Internet Archive · pubblico dominio"], ["g", ""],
       ["h", "Fotografie (modificate: colori, ritagli, effetti)"], ...CREDITS.map((c) => ["p", c]), ["g", ""],

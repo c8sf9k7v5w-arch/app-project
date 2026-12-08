@@ -373,13 +373,13 @@ function dNylon() {
       let lines = "";
       if (steel) for (let i = -2; i <= 2; i++) lines += `<path d="M ${x + 400 + i * 12} 520 Q ${x + 400 + i * 30} 430 ${x + 400 + i * 45} ${338 + disp * 50}" fill="none" stroke="${C.cyan}" stroke-width="2.5" stroke-dasharray="8 8" stroke-dashoffset="${-st * 40}" opacity=".8"/>`;
       let w = "";
-      for (let i = 0; i <= 120; i++) { const tt = st - 2.4 + i * 0.02; const v = steel ? -(D(tt) - D(tt - 0.02)) / 0.02 * 0.1 : 0; w += `${i ? "L" : "M"}${x + 100 + i * 5.8},${830 - v * 70}`; }
+      for (let i = 0; i <= 120; i++) { const tt = st - 2.4 + i * 0.02; const v = steel ? -(D(tt) - D(tt - 0.02)) / 0.02 * 0.1 : 0; w += `${i ? "L" : "M"}${(x + 100 + i * 5.2).toFixed(1)},${(790 - clamp(v, -1.5, 1.5) * 60).toFixed(1)}`; }
       return `${T(x + 400, 200, 48, title, { a: "middle", font: "Bebas", w: 400, ls: 3, fill: steel ? C.copper : C.grey })}
         <path d="${d}" fill="none" stroke="${steel ? C.copper : "#f1f5f9"}" stroke-width="7" ${steel ? 'filter="url(#glow)"' : ""}/>${lines}
         <rect x="${x + 355}" y="520" width="90" height="70" fill="${C.red}"/>${Array.from({ length: 4 }, (_, i) => `<ellipse cx="${x + 400}" cy="${530 + i * 16}" rx="110" ry="16" fill="none" stroke="url(#cu)" stroke-width="7"/>`).join("")}
-        <rect x="${x + 80}" y="700" width="660" height="250" rx="16" fill="rgba(6,12,24,.85)" stroke="rgba(148,163,184,.35)"/>
-        <line x1="${x + 100}" x2="${x + 720}" y1="830" y2="830" stroke="rgba(148,163,184,.3)"/><path d="${w}" fill="none" stroke="${C.copper}" stroke-width="4" filter="url(#glow)"/>
-        ${T(x + 400, 750, 24, steel ? "f.e.m. indotta: c'è segnale" : "f.e.m. = 0: silenzio", { a: "middle", fill: steel ? C.copper : C.grey, font: "Mono", w: 500 })}`;
+        <rect x="${x + 80}" y="670" width="660" height="225" rx="16" fill="rgba(6,12,24,.85)" stroke="rgba(148,163,184,.35)"/>
+        <line x1="${x + 100}" x2="${x + 720}" y1="790" y2="790" stroke="rgba(148,163,184,.3)"/><path d="${w}" fill="none" stroke="${C.copper}" stroke-width="4" filter="url(#glow)"/>
+        ${T(x + 400, 712, 24, steel ? "f.e.m. indotta: c'è segnale" : "f.e.m. = 0: silenzio", { a: "middle", fill: steel ? C.copper : C.grey, font: "Mono", w: 500 })}`;
     };
     s += panel(120, "Corda d'acciaio", true) + panel(1000, "Corda di nylon", false);
     return s;
