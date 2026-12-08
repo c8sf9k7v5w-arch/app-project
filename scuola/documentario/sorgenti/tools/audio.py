@@ -198,7 +198,7 @@ sfx = np.zeros((N, 2))
 add(sfx, ti["start"] - 2.0, riser(2.0), 0.18)
 for sh in SHOTS:
     T, tr, sc = sh["T"], sh["tr"], sh["scene"]
-    if tr == "glitch": add(sfx, T - 0.02, glitch(), 0.16, pan=rng.uniform(-0.5, 0.5))
+    if tr == "glitch": pass  # niente rumori digitali ai tagli (troppo fastidiosi)
     elif tr == "flash":
         big = sc in ("titolo", "cap1", "cap2", "cap3")
         add(sfx, T - 1.2, whoosh(1.25, True), 0.20 if big else 0.12)
