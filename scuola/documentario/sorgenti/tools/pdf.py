@@ -45,7 +45,14 @@ collegando ogni esempio alla legge di Faraday-Neumann. Questo documento contiene
 <tr><td><b>Risultato</b></td><td>Il relè apre il circuito (deve scattare entro 30 mA di dispersione)</td><td>Segnale elettrico di pochi millivolt, copia dell'onda sonora</td><td>Segnale alla stessa frequenza della nota (es. La = 110 Hz)</td></tr>
 <tr><td><b>Curiosità</b></td><td>Con una dispersione in corrente continua il flusso è costante: nessuna f.e.m.</td><td>L'altoparlante fa il contrario: corrente → movimento</td><td>L'humbucker annulla il ronzio a 50 Hz; con corde di nylon non c'è segnale</td></tr></table>
 <h2>Struttura e testo della narrazione</h2>{body}
-<h2>Fonti e licenze</h2>
+<h2>Bibliografia (contenuti di fisica)</h2><ul>
+<li>J. D. Cutnell, K. W. Johnson, D. Young, S. Stadler, <i>La fisica di Cutnell e Johnson</i>, vol. 3 – <i>Induzione e onde elettromagnetiche, Relatività, Atomi e nuclei</i>, 2ª edizione, Zanichelli — capitolo sull'induzione elettromagnetica (libro di testo in adozione).</li>
+<li>D. Halliday, R. Resnick, J. Walker, <i>Fondamenti di fisica</i>, Casa Editrice Ambrosiana — capitolo sull'induzione elettromagnetica.</li>
+<li>Norma CEI 64-8, <i>Impianti elettrici utilizzatori</i> — interruttori differenziali e soglia di 30 mA negli impianti domestici.</li>
+<li>Norma IEC 60479-1, <i>Effects of current on human beings and livestock</i> — effetti della corrente sul corpo umano.</li>
+<li>Wikipedia in lingua italiana, voci “Legge di Faraday-Neumann-Lenz”, “Interruttore differenziale”, “Microfono”, “Pick-up (musica)”.</li>
+</ul>
+<h2>Fonti e licenze delle immagini</h2>
 <p><b>Filmato d'archivio:</b> “Electromagnetism”, Carpenter-Goldman Laboratories, Prelinger Archives su Internet Archive — pubblico dominio.</p>
 <p><b>Fotografie</b> (tutte con licenza libera; nel video sono state modificate con ritagli, correzione del colore ed effetti):</p><ul>{cred}</ul>
 <p><b>Voce narrante:</b> Maurizio Montini. <b>Musica ed effetti sonori:</b> generati appositamente per il video. <b>Caratteri:</b> Bebas Neue, Inter, Playfair Display, JetBrains Mono (SIL Open Font License). Schemi animati e grafica realizzati appositamente.</p>
