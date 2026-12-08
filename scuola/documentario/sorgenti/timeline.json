@@ -1,0 +1,459 @@
+[
+ {
+  "id": "apertura",
+  "chapter": "",
+  "start": 0.0,
+  "lines": [
+   {
+    "text": "Ogni giorno usiamo oggetti che sembrano non avere niente in comune.",
+    "start": 0.9,
+    "dur": 3.3,
+    "wav": "audio/user/apertura_00.wav"
+   },
+   {
+    "text": "Un interruttore nascosto nel quadro elettrico di casa. Un microfono su un palco. Una chitarra elettrica.",
+    "start": 4.75,
+    "dur": 5.54,
+    "wav": "audio/user/apertura_01.wav"
+   },
+   {
+    "text": "Eppure, dentro tutti e tre, succede la stessa cosa: un campo magnetico che cambia fa nascere una corrente elettrica.",
+    "start": 10.84,
+    "dur": 6.62,
+    "wav": "audio/user/apertura_02.wav"
+   },
+   {
+    "text": "Questo fenomeno si chiama induzione elettromagnetica.",
+    "start": 18.01,
+    "dur": 2.68,
+    "wav": "audio/user/apertura_03.wav"
+   }
+  ],
+  "dur": 21.79
+ },
+ {
+  "id": "titolo",
+  "chapter": "",
+  "start": 21.79,
+  "lines": [],
+  "dur": 7.5
+ },
+ {
+  "id": "faraday",
+  "chapter": "Prologo · Faraday",
+  "start": 29.29,
+  "lines": [
+   {
+    "text": "Londra, 1831. Michael Faraday, figlio di un fabbro, quasi senza istruzione scolastica, è diventato uno degli scienziati più brillanti della Royal Institution.",
+    "start": 0.9,
+    "dur": 9.59,
+    "wav": "audio/user/faraday_00.wav"
+   },
+   {
+    "text": "Da una decina d'anni, grazie agli esperimenti di Ørsted, si sa che una corrente elettrica produce un campo magnetico. Faraday si chiede: può succedere anche il contrario?",
+    "start": 11.04,
+    "dur": 9.63,
+    "wav": "audio/user/faraday_01.wav"
+   },
+   {
+    "text": "Avvolge un filo di rame in una bobina, la collega a un galvanometro, uno strumento che misura correnti debolissime, e ci avvicina un magnete.",
+    "start": 21.22,
+    "dur": 8.2,
+    "wav": "audio/user/faraday_02.wav"
+   },
+   {
+    "text": "Quando il magnete si muove, l'ago si sposta. Quando il magnete si ferma, l'ago torna a zero.",
+    "start": 29.97,
+    "dur": 5.12,
+    "wav": "audio/user/faraday_03.wav"
+   },
+   {
+    "text": "La corrente nasce solo durante il movimento. Non conta il magnete: conta il cambiamento.",
+    "start": 35.64,
+    "dur": 5.48,
+    "wav": "audio/user/faraday_04.wav"
+   }
+  ],
+  "dur": 42.22
+ },
+ {
+  "id": "legge",
+  "chapter": "Prologo · La legge",
+  "start": 71.51,
+  "lines": [
+   {
+    "text": "Per descrivere questo cambiamento serve una grandezza: il flusso del campo magnetico, indicato con la lettera greca fi.",
+    "start": 0.9,
+    "dur": 6.62,
+    "wav": "audio/user/legge_00.wav"
+   },
+   {
+    "text": "Il flusso misura quante linee di campo attraversano una superficie, per esempio quella racchiusa da una spira. Si calcola come B, per S, per il coseno dell'angolo tra il campo e la perpendicolare alla superficie.",
+    "start": 8.07,
+    "dur": 11.8,
+    "wav": "audio/user/legge_01.wav"
+   },
+   {
+    "text": "La legge di Faraday-Neumann dice che la forza elettromotrice indotta è uguale a meno la variazione del flusso, divisa per l'intervallo di tempo in cui avviene.",
+    "start": 20.42,
+    "dur": 8.43,
+    "wav": "audio/user/legge_02.wav"
+   },
+   {
+    "text": "Se la bobina ha N spire, l'effetto si moltiplica per N.",
+    "start": 29.4,
+    "dur": 4.32,
+    "wav": "audio/user/legge_03.wav"
+   },
+   {
+    "text": "Il segno meno ci ricorda che la corrente indotta si oppone sempre alla variazione che l'ha prodotta.",
+    "start": 34.27,
+    "dur": 5.1,
+    "wav": "audio/user/legge_04.wav"
+   },
+   {
+    "text": "Il flusso può cambiare se cambia il campo, se cambia la superficie o se cambia l'orientamento. Basta una sola di queste variazioni, e nel circuito nasce una corrente.",
+    "start": 39.92,
+    "dur": 9.26,
+    "wav": "audio/user/legge_05.wav"
+   }
+  ],
+  "dur": 50.28
+ },
+ {
+  "id": "cap1",
+  "chapter": "",
+  "start": 121.79,
+  "lines": [],
+  "num": "Capitolo 1",
+  "title": "Il salvavita",
+  "dur": 4.0
+ },
+ {
+  "id": "salvavita1",
+  "chapter": "Cap. 1 · Il salvavita",
+  "start": 125.79,
+  "lines": [
+   {
+    "text": "In ogni casa italiana, nel quadro elettrico, c'è un interruttore con un piccolo tasto segnato con la lettera T. È l'interruttore differenziale, che tutti chiamiamo salvavita.",
+    "start": 0.9,
+    "dur": 9.94,
+    "wav": "audio/user/salvavita1_00.wav"
+   },
+   {
+    "text": "Il suo compito è uno solo: accorgersi se una parte della corrente sta scappando dove non dovrebbe, per esempio attraverso il corpo di una persona, e interrompere il circuito prima che sia troppo tardi.",
+    "start": 11.39,
+    "dur": 11.35,
+    "wav": "audio/user/salvavita1_01_fix.wav"
+   },
+   {
+    "text": "Il corpo umano è molto sensibile alla corrente alternata. Pochi milliampere si sentono come una scossa. Intorno ai 10 milliampere i muscoli si contraggono, e non si riesce più a lasciare il filo. Oltre i 50 milliampere, il cuore può andare in fibrillazione.",
+    "start": 23.29,
+    "dur": 13.99,
+    "wav": "audio/user/salvavita1_02_new.wav"
+   },
+   {
+    "text": "Per questo i salvavita delle nostre case devono scattare quando la dispersione raggiunge 30 milliampere, e spesso anche prima.",
+    "start": 37.83,
+    "dur": 7.12,
+    "wav": "audio/user/salvavita1_03_new.wav"
+   }
+  ],
+  "dur": 46.05
+ },
+ {
+  "id": "salvavita2",
+  "chapter": "Cap. 1 · Il salvavita",
+  "start": 171.84,
+  "lines": [
+   {
+    "text": "Ma come fa a capire che qualcosa non va? Guardiamo all'interno.",
+    "start": 0.9,
+    "dur": 2.92,
+    "wav": "audio/user/salvavita2_00.wav"
+   },
+   {
+    "text": "C'è un anello di materiale ferromagnetico, chiamato toroide. Attraverso l'anello passano entrambi i fili che portano la corrente in casa: la fase, dove la corrente va, e il neutro, da dove ritorna.",
+    "start": 4.37,
+    "dur": 11.51,
+    "wav": "audio/user/salvavita2_01.wav"
+   },
+   {
+    "text": "Ogni filo crea un campo magnetico nel toroide. Ma le due correnti sono uguali e scorrono in versi opposti, quindi i loro campi si annullano. Il flusso nel toroide è zero, e resta zero.",
+    "start": 16.43,
+    "dur": 10.88,
+    "wav": "audio/user/salvavita2_02.wav"
+   },
+   {
+    "text": "Ora immaginiamo un guasto: una persona tocca un filo scoperto. Una parte della corrente non torna più dal neutro, ma passa attraverso il corpo e finisce a terra.",
+    "start": 27.86,
+    "dur": 8.84,
+    "wav": "audio/user/salvavita2_03.wav"
+   },
+   {
+    "text": "Le due correnti non sono più uguali. Nel toroide compare un campo magnetico, proporzionale alla differenza tra le due correnti.",
+    "start": 37.25,
+    "dur": 6.58,
+    "wav": "audio/user/salvavita2_04.wav"
+   },
+   {
+    "text": "E qui entra in gioco la legge di Faraday-Neumann. La corrente di casa è alternata: compie 50 oscillazioni al secondo, e inverte il suo verso 100 volte al secondo. Quindi anche questo flusso cambia continuamente, e un flusso che cambia genera una forza elettromotrice.",
+    "start": 44.38,
+    "dur": 15.42,
+    "wav": "audio/user/salvavita2_05.wav"
+   },
+   {
+    "text": "Sul toroide è avvolta una piccola bobina di rilevazione. La forza elettromotrice indotta fa circolare una corrente che aziona un relè, e il relè apre i contatti. Di solito, tutto avviene in pochi centesimi di secondo.",
+    "start": 60.35,
+    "dur": 12.86,
+    "wav": "audio/user/salvavita2_06.wav"
+   }
+  ],
+  "dur": 74.31
+ },
+ {
+  "id": "salvavita3",
+  "chapter": "Cap. 1 · Il salvavita",
+  "start": 246.15,
+  "lines": [
+   {
+    "text": "C'è un dettaglio interessante. Se la dispersione fosse in corrente continua, il flusso nel toroide sarebbe costante. E un flusso costante, per la legge di Faraday-Neumann, non induce niente.",
+    "start": 0.9,
+    "dur": 13.1,
+    "wav": "audio/user/salvavita3_00.wav"
+   },
+   {
+    "text": "Il salvavita classico funziona proprio grazie alla corrente alternata. Per questo, dove possono esserci dispersioni in corrente continua, come negli impianti fotovoltaici o nelle colonnine di ricarica delle auto elettriche, servono differenziali di tipo speciale.",
+    "start": 14.55,
+    "dur": 14.3,
+    "wav": "audio/user/salvavita3_01.wav"
+   },
+   {
+    "text": "Il tasto T crea una piccola dispersione finta. Premerlo ogni tanto serve a verificare che tutto il meccanismo funzioni.",
+    "start": 29.4,
+    "dur": 7.02,
+    "wav": "audio/user/salvavita3_02.wav"
+   }
+  ],
+  "dur": 37.52
+ },
+ {
+  "id": "cap2",
+  "chapter": "",
+  "start": 283.67,
+  "lines": [],
+  "num": "Capitolo 2",
+  "title": "Il microfono",
+  "dur": 4.0
+ },
+ {
+  "id": "microfono1",
+  "chapter": "Cap. 2 · Il microfono",
+  "start": 287.67,
+  "lines": [
+   {
+    "text": "Quando parliamo, le corde vocali mettono in vibrazione l'aria. Il suono è un'onda di pressione: zone in cui l'aria è un po' più compressa si alternano a zone in cui è più rarefatta.",
+    "start": 0.9,
+    "dur": 10.12,
+    "wav": "audio/user/microfono1_00.wav"
+   },
+   {
+    "text": "Un microfono deve trasformare queste piccole variazioni di pressione in un segnale elettrico. Il microfono dinamico, quello che si usa sui palchi di tutto il mondo, lo fa proprio con l'induzione elettromagnetica.",
+    "start": 11.57,
+    "dur": 12.88,
+    "wav": "audio/user/microfono1_01.wav"
+   }
+  ],
+  "dur": 25.55
+ },
+ {
+  "id": "microfono2",
+  "chapter": "Cap. 2 · Il microfono",
+  "start": 313.22,
+  "lines": [
+   {
+    "text": "Dietro la griglia c'è una membrana sottilissima, il diaframma. Al diaframma è incollata una bobina di filo leggerissimo, chiamata bobina mobile.",
+    "start": 0.9,
+    "dur": 7.39,
+    "wav": "audio/user/microfono2_00_new.wav"
+   },
+   {
+    "text": "La bobina è infilata in una fessura stretta di un magnete permanente, dove il campo magnetico è molto intenso.",
+    "start": 9.29,
+    "dur": 7.12,
+    "wav": "audio/user/microfono2_01.wav"
+   },
+   {
+    "text": "Quando l'onda sonora colpisce il diaframma, il diaframma vibra e trascina con sé la bobina, avanti e indietro, dentro il campo del magnete.",
+    "start": 16.51,
+    "dur": 8.01,
+    "wav": "audio/user/microfono2_02.wav"
+   },
+   {
+    "text": "Mentre la bobina si muove, le sue spire tagliano le linee del campo magnetico: è proprio una variazione di flusso. Per la legge di Faraday-Neumann, nasce una forza elettromotrice. Più la bobina si muove velocemente, più linee di campo vengono tagliate ogni secondo, e più grande è la tensione.",
+    "start": 25.07,
+    "dur": 15.7,
+    "wav": "audio/user/microfono2_03.wav"
+   },
+   {
+    "text": "Il risultato è una tensione alternata che segue fedelmente la forma dell'onda sonora: una copia elettrica della voce. È un segnale debolissimo, di pochi millivolt, che poi viene amplificato.",
+    "start": 41.32,
+    "dur": 11.7,
+    "wav": "audio/user/microfono2_04.wav"
+   }
+  ],
+  "dur": 54.12
+ },
+ {
+  "id": "microfono3",
+  "chapter": "Cap. 2 · Il microfono",
+  "start": 367.34,
+  "lines": [
+   {
+    "text": "In un altoparlante succede il contrario. La corrente che passa nella bobina, immersa nel campo del magnete, subisce una forza, e la membrana si muove producendo il suono.",
+    "start": 0.9,
+    "dur": 10.0,
+    "wav": "audio/user/microfono3_00.wav"
+   },
+   {
+    "text": "Microfono e altoparlante hanno la stessa struttura: uno trasforma il movimento in corrente, l'altro la corrente in movimento. Due facce della stessa medaglia.",
+    "start": 11.45,
+    "dur": 8.96,
+    "wav": "audio/user/microfono3_01.wav"
+   }
+  ],
+  "dur": 21.51
+ },
+ {
+  "id": "cap3",
+  "chapter": "",
+  "start": 388.85,
+  "lines": [],
+  "num": "Capitolo 3",
+  "title": "La chitarra elettrica",
+  "dur": 4.0
+ },
+ {
+  "id": "chitarra1",
+  "chapter": "Cap. 3 · La chitarra elettrica",
+  "start": 392.85,
+  "lines": [
+   {
+    "text": "Una chitarra classica suona grazie alla sua cassa armonica, che amplifica la vibrazione delle corde. Una chitarra elettrica, invece, di solito ha un corpo pieno e, senza amplificatore, si sente appena.",
+    "start": 0.9,
+    "dur": 11.42,
+    "wav": "audio/user/chitarra1_00.wav"
+   },
+   {
+    "text": "Il suo segreto è nascosto sotto le corde: i pickup.",
+    "start": 12.87,
+    "dur": 2.98,
+    "wav": "audio/user/chitarra1_01.wav"
+   }
+  ],
+  "dur": 16.95
+ },
+ {
+  "id": "chitarra2",
+  "chapter": "Cap. 3 · La chitarra elettrica",
+  "start": 409.8,
+  "lines": [
+   {
+    "text": "Un pickup è formato da piccoli magneti permanenti, in genere uno sotto ogni corda, intorno ai quali è avvolta una bobina con migliaia di spire di filo di rame, sottile come un capello.",
+    "start": 0.9,
+    "dur": 10.62,
+    "wav": "audio/user/chitarra2_00.wav"
+   },
+   {
+    "text": "Le corde della chitarra elettrica sono di acciaio, un materiale ferromagnetico. Il magnete del pickup le magnetizza: ogni corda diventa a sua volta un piccolo magnete.",
+    "start": 12.07,
+    "dur": 9.08,
+    "wav": "audio/user/chitarra2_01.wav"
+   },
+   {
+    "text": "Quando il chitarrista pizzica una corda, questa vibra, e si avvicina e si allontana dal pickup decine o centinaia di volte al secondo. Il campo magnetico che attraversa la bobina aumenta e diminuisce, e quindi il flusso cambia.",
+    "start": 21.7,
+    "dur": 12.4,
+    "wav": "audio/user/chitarra2_02.wav"
+   },
+   {
+    "text": "Ecco di nuovo la legge di Faraday-Neumann: nella bobina nasce una forza elettromotrice alternata, con la stessa frequenza della corda. Se la corda della chitarra vibra 110 volte al secondo, anche il segnale oscilla 110 volte al secondo.",
+    "start": 34.65,
+    "dur": 13.16,
+    "wav": "audio/user/chitarra2_03.wav"
+   },
+   {
+    "text": "E perché migliaia di spire? Perché la forza elettromotrice è proporzionale al numero di spire. Ogni spira aggiunge il suo contributo, e il segnale diventa abbastanza forte da essere amplificato.",
+    "start": 48.36,
+    "dur": 10.66,
+    "wav": "audio/user/chitarra2_04.wav"
+   }
+  ],
+  "dur": 60.12
+ },
+ {
+  "id": "chitarra3",
+  "chapter": "Cap. 3 · La chitarra elettrica",
+  "start": 469.92,
+  "lines": [
+   {
+    "text": "C'è però un problema. Le bobine dei pickup captano anche campi magnetici variabili dei cavi elettrici, e anche i campi magnetici variabili dei trasformatori vicini, che producono un fastidioso ronzio a 50 hertz.",
+    "start": 0.9,
+    "dur": 15.6,
+    "wav": "audio/user/chitarra3_00.wav"
+   },
+   {
+    "text": "La soluzione è il pickup humbucker, letteralmente: che blocca il ronzio. Ha due bobine avvolte in verso opposto, con i magneti montati al contrario.",
+    "start": 17.05,
+    "dur": 9.55,
+    "wav": "audio/user/chitarra3_01.wav"
+   },
+   {
+    "text": "Il ronzio entra in tutte e due le bobine allo stesso modo e, per il verso opposto degli avvolgimenti, si annulla. Il segnale della corda, invece, grazie ai magneti invertiti, si somma.",
+    "start": 27.15,
+    "dur": 11.06,
+    "wav": "audio/user/chitarra3_02.wav"
+   },
+   {
+    "text": "E con le corde di nylon, una chitarra elettrica resta muta. Il nylon non è ferromagnetico, non si magnetizza, e la sua vibrazione non cambia il flusso nella bobina.",
+    "start": 38.76,
+    "dur": 11.1,
+    "wav": "audio/user/chitarra3_03.wav"
+   }
+  ],
+  "dur": 50.96
+ },
+ {
+  "id": "finale",
+  "chapter": "Epilogo",
+  "start": 520.88,
+  "lines": [
+   {
+    "text": "Un interruttore che salva vite. Un microfono che cattura la voce. Una chitarra che riempie uno stadio.",
+    "start": 0.9,
+    "dur": 5.94,
+    "wav": "audio/user/finale_00_fix.wav"
+   },
+   {
+    "text": "Tre oggetti diversissimi, e una sola legge: quando il flusso magnetico cambia, nasce una forza elettromotrice.",
+    "start": 7.39,
+    "dur": 6.68,
+    "wav": "audio/user/finale_01.wav"
+   },
+   {
+    "text": "Quasi 200 anni dopo, l'esperimento di Faraday con un magnete e una bobina continua a funzionare ogni giorno intorno a noi. Basta sapere dove guardare.",
+    "start": 14.62,
+    "dur": 9.04,
+    "wav": "audio/user/finale_02.wav"
+   }
+  ],
+  "dur": 24.76
+ },
+ {
+  "id": "coda",
+  "chapter": "",
+  "start": 545.64,
+  "lines": [],
+  "dur": 10.0
+ }
+]
