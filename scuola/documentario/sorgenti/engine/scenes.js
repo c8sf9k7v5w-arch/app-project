@@ -58,6 +58,8 @@ scene("titolo", () => [
     { text: "INDUZIONE", y: 560, size: 300, ls: 30, rgb: true },
     { text: "IL SALVAVITA  ·  IL MICROFONO  ·  LA CHITARRA ELETTRICA", y: 680, size: 44, ls: 8, fill: C.copper },
     { text: "un documentario sulla legge di Faraday-Neumann", y: 760, size: 38, font: "Playfair", style: "italic", ls: 1, fill: "#cbd5e1" },
+    { text: "MAURIZIO MONTINI  ·  5ª G", y: 890, size: 46, ls: 8 },
+    { text: "Elaborato di Fisica  ·  8 dicembre 2026", y: 945, size: 30, font: "Inter", w: 500, ls: 2, fill: "#cbd5e1" },
   ], { at: 0.2, step: 0.6, line: 620, bgColor: "transparent" })), "flash"),
 ]);
 
@@ -74,9 +76,9 @@ scene("faraday", (L, E) => [
 ]);
 
 const fluxP = (L) => ({
-  B: (st) => (st < L(5, 3) ? 0.9 : 0.55 + 0.4 * Math.cos((st - L(5, 3)) * 1.3)),
-  S: (st) => (st < L(5, 7) ? 1 : 0.85 + 0.15 * Math.cos((st - L(5, 7)) * 1.6)),
-  th: (st) => (st < L(1, 7) ? 0 : st < L(5, 11) ? 0.5 * Math.sin((st - L(1, 7)) * 0.9) ** 2 * 1.1 : 0.2 + 0.9 * Math.abs(Math.sin((st - L(5, 11)) * 0.8))),
+  B: (st) => (st < L(5, 1) || st >= L(5, 7) ? 0.9 : 0.9 - 0.55 * Math.sin(Math.PI * (st - L(5, 1)) / 3) ** 2),
+  S: (st) => (st < L(5, 7) || st >= L(5, 11) ? 1 : 1 - 0.35 * Math.sin(Math.PI * (st - L(5, 7)) / 2) ** 2),
+  th: (st) => (st < L(1, 7) ? 0 : st < L(2) ? 0.55 * Math.sin((st - L(1, 7)) * 0.9) ** 2 : st < L(5, 11) ? 0 : 1.2 * Math.sin((st - L(5, 11)) * 0.8) ** 2),
 });
 scene("legge", (L, E) => {
   const P = fluxP(L);
@@ -86,7 +88,7 @@ scene("legge", (L, E) => {
     at(L(3), svgShot(dFormula({ N: (st) => ss(L(3, 0.3), L(3, 1.3), st), ann: () => 1 })), "cut"),
     at(L(4), svgShot(dFormula({ N: () => 1, minus: (st) => ss(L(4, 0.5), L(4, 1.5), st), ann: () => 1 })), "cut"),
     at(L(5), svgShot(dFlux({ ...P, formula: () => 1, scope: (st) => ss(L(5, 0.5), L(5, 1.5), st),
-      tag: (st) => { const r = st - L(5); return { op: ss(L(5, 1), L(5, 2), st), text: r < 7 ? "1 · CAMBIA IL CAMPO B" : r < 11 ? "2 · CAMBIA LA SUPERFICIE S" : "3 · CAMBIA L'ORIENTAMENTO θ" }; } })), "fade"),
+      tag: (st) => { const r = st - L(5); return { op: ss(L(5, 1), L(5, 2), st), text: r < 7 ? "1 · CAMBIA IL CAMPO B" : r < 11 ? "2 · CAMBIA LA SUPERFICIE S" : "3 · CAMBIA L'ANGOLO θ" }; } })), "fade"),
   ];
 });
 
@@ -136,7 +138,7 @@ scene("microfono2", (L, E) => [
 ]);
 
 scene("microfono3", (L, E) => [
-  at(0, svgShot(dMic({ speaker: (st) => ss(0.3, 1.2, st), scope: () => 1 })), "fade"),
+  at(0, svgShot(dMic({ speaker: (st) => ss(0.3, 1.2, st), scope: () => 0 })), "fade"),
   at(L(1), bigTitle([
     { text: "MICROFONO", x: 520, y: 470, size: 120, ls: 6, fill: C.cyan },
     { text: "movimento → corrente", x: 520, y: 560, size: 40, font: "Mono", ls: 1, w: 500 },
@@ -159,7 +161,7 @@ scene("chitarra2", (L, E) => {
   return [
     at(0, photo("pickup_p100", { grade: "cine", from: [1.0, 0, 0], to: [1.3, 4, 0] }), "fade"),
     at(L(0, 4), photo("rame", { grade: "warm", from: [1.3, 0, 0], to: [1.1, 0, 0], label: { small: "Bobina", big: "MIGLIAIA DI SPIRE", right: "120px", bottom: "190px", at: 0.4 } }), "glitch"),
-    at(L(1), photo("magneti", { grade: "cool", from: [1.1, 0, 0], to: [1.35, 0, 0], label: { small: "Corde di acciaio", big: "FERROMAGNETICHE", left: "120px", bottom: "190px", at: 1.5 } }), "fade"),
+    at(L(1), photo("magneti", { grade: "cool", from: [1.1, 0, 0], to: [1.35, 0, 0], label: { small: "Il magnete del pickup", big: "MAGNETIZZA LE CORDE", left: "120px", bottom: "190px", at: 1.5 } }), "fade"),
     at(L(1, 6.5), svgShot(dPickup({ pluckTimes: plucks, parts: (st, n) => [1, ss(L(1, 7), L(1, 8), st)][n], scope: (st) => ss(L(2, 2), L(2, 3), st),
       gain: (st) => lerp(0.35, 1, ss(L(4, 3), L(4, 6), st)),
       counter: (st) => {
@@ -194,12 +196,13 @@ scene("finale", (L, E) => [
 scene("coda", (L, E, tl) => [
   at(0, svgShot((lt, st, d) => {
     let s = DEFS;
-    const y0 = 1150 - lt * 78;
+    const y0 = 1150 - lt * 116;
     const rows = [
-      ["t", "INDUZIONE"], ["s", "Il salvavita, il microfono e la chitarra elettrica"], ["g", ""], ["h", "Elaborato di Fisica"], ["g", ""],
+      ["t", "INDUZIONE"], ["s", "Il salvavita, il microfono e la chitarra elettrica"], ["g", ""],
+      ["h", "Elaborato di Fisica"], ["p", "Maurizio Montini · classe 5ª G"], ["p", "8 dicembre 2026"], ["g", ""],
       ["h", "Narrazione"], ["p", "Voce sintetica italiana (Piper TTS, voce “Paola”)"], ["g", ""],
       ["h", "Musica ed effetti sonori"], ["p", "Composti e generati appositamente per questo video"], ["g", ""],
-      ["h", "Filmato d'archivio"], ["p", "“Electromagnetism”, Carpenter-Goldman Laboratories (anni '20)"], ["p", "Prelinger Archives · Internet Archive · pubblico dominio"], ["g", ""],
+      ["h", "Filmato d'epoca"], ["p", "“Electromagnetism”, Carpenter-Goldman Laboratories"], ["p", "Prelinger Archives · Internet Archive · pubblico dominio"], ["g", ""],
       ["h", "Fotografie (modificate: colori, ritagli, effetti)"], ...CREDITS.map((c) => ["p", c]), ["g", ""],
       ["h", "Caratteri"], ["p", "Bebas Neue, Inter, Playfair Display, JetBrains Mono (SIL Open Font License)"], ["g", ""], ["g", ""],
       ["s", "“Non conta il magnete: conta il cambiamento.”"],
@@ -214,6 +217,12 @@ scene("coda", (L, E, tl) => [
     }
     return s;
   }, { bgColor: "radial-gradient(ellipse at 50% 45%, #0f2340 0%, #05070c 70%)" }), "fade"),
+  at(tl.dur - 8, layers(svgShot(dField({ k: () => 0.3, scale: 420, noMagnet: true })), bigTitle([
+    { text: "INDUZIONE", y: 430, size: 200, ls: 24, rgb: true },
+    { text: "MAURIZIO MONTINI  ·  5ª G", y: 600, size: 64, ls: 8, fill: C.copper },
+    { text: "Elaborato di Fisica  ·  8 dicembre 2026", y: 680, size: 38, font: "Inter", w: 500, ls: 2, fill: "#e2e8f0" },
+    { text: "Grazie per la visione", y: 800, size: 40, font: "Playfair", style: "italic", ls: 0, fill: "#cbd5e1" },
+  ], { at: 0.3, step: 0.5, line: 525, bgColor: "transparent" })), "fade", 1.2),
 ]);
 
 initScenes();

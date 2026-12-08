@@ -48,7 +48,7 @@ function dipole(cx, cy, sc, t, op = 1, o = {}) {
         d += `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`;
       }
       const col = j % 2 ? C.cyan : C.copper;
-      s += `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.4" stroke-opacity="${0.75 * op}" stroke-dasharray="14 18" stroke-dashoffset="${-t * 60 * sy}" filter="url(#glow)"/>`;
+      s += `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.4" stroke-opacity="${0.75 * op}" stroke-dasharray="14 18" stroke-dashoffset="${t * 60}" filter="url(#glow)"/>`;
     }
   });
   return s;
@@ -148,7 +148,7 @@ function dToroid(p) {
       }
       s += `<g opacity="${S.cancel * (1 - S.net)}">${T(cx, cy - R - 70, 40, "i due campi si annullano:  Φ = 0", { a: "middle", fill: "#fff", font: "Mono", w: 600 })}</g>`;
     }
-    if (S.net > 0) s += `<g opacity="${S.net}">${T(cx, cy - R - 70, 40, "Φ ≠ 0  e cambia 50 volte al secondo", { a: "middle", fill: C.copper, font: "Mono", w: 600, filter: "glow" })}</g>`;
+    if (S.net > 0) s += `<g opacity="${S.net}">${T(cx, cy - R - 70, 40, "Φ ≠ 0  e oscilla a 50 Hz", { a: "middle", fill: C.copper, font: "Mono", w: 600, filter: "glow" })}</g>`;
     // dispersione verso terra attraverso una persona
     if (leak > 0) {
       const lx = 1150;
@@ -207,7 +207,7 @@ function dACDC(p) {
         ${T(1740, y + 240, 30, note, { fill: col, font: "Mono", w: 700 })}</g>`;
     };
     s += panel(130, "Dispersione in corrente alternata", (tt) => 0.9 * Math.sin(tt * 2 * Math.PI * 0.8), C.copper, k1, "≠ 0 ✓");
-    s += panel(560, "Dispersione in corrente continua", (tt) => (tt > p.dcStart ? 0.9 : 0) * 1, C.cyan, k2, "= 0 ✗");
+    s += panel(560, "Dispersione in corrente continua", (tt) => (tt > p.dcStart ? 0.9 : 0) * 1, C.cyan, k2, "→ 0 ✗");
     return s;
   };
 }
@@ -239,11 +239,11 @@ function dWaves() {
     const cols = 70, rows = 14;
     for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
       const x0 = 120 + i * 24.5, y = 300 + j * 34 + (i % 2) * 8;
-      const ph = x0 * 0.012 - st * 4.2, dx = 14 * Math.sin(ph), comp = Math.cos(ph);
+      const ph = x0 * 0.012 - st * 4.2, dx = 14 * Math.sin(ph), comp = -Math.cos(ph);
       s += `<circle cx="${(x0 + dx).toFixed(1)}" cy="${y}" r="${4 + comp * 1.6}" fill="${comp > 0 ? C.copper : C.cyan}" opacity="${0.35 + 0.55 * Math.abs(comp)}"/>`;
     }
     const k = fade(lt, 2.5);
-    s += `<g opacity="${k}">${T(240, 260, 30, "compressione", { fill: C.copper, font: "Mono", w: 600 })}${T(760, 830, 30, "rarefazione", { fill: C.cyan, font: "Mono", w: 600 })}</g>`;
+    s += `<g opacity="${k}"><circle cx="1180" cy="190" r="9" fill="${C.copper}"/>${T(1200, 200, 28, "compressione", { fill: C.copper, font: "Mono", w: 600 })}<circle cx="1480" cy="190" r="9" fill="${C.cyan}"/>${T(1500, 200, 28, "rarefazione", { fill: C.cyan, font: "Mono", w: 600 })}</g>`;
     s += T(120, 200, 44, "IL SUONO È UN'ONDA DI PRESSIONE", { font: "Bebas", w: 400, ls: 4 });
     return s;
   };
@@ -290,7 +290,7 @@ function dMic(p) {
       ${T(cx + 60, cy + 300, 26, "bobina mobile", { fill: C.copper, font: "Mono", w: 600, a: "middle" })}</g>`;
     // frecce di movimento
     const v = Math.cos(st * 5.2);
-    s += `<g opacity="${k(3)}"><line x1="${cx + 40}" y1="${cy + 335}" x2="${cx + 40 + v * 70}" y2="${cy + 335}" stroke="${C.copper}" stroke-width="6" marker-end="url(#arr)"/>${T(cx + 40, cy + 378, 24, sp > 0.5 ? "la forza muove la membrana" : "movimento → flusso che cambia", { a: "middle", fill: C.copper, font: "Mono", w: 500 })}</g>`;
+    s += `<g opacity="${k(3)}"><line x1="${cx + 40}" y1="${cy + 335}" x2="${cx + 40 + v * 70}" y2="${cy + 335}" stroke="${C.copper}" stroke-width="6" marker-end="url(#arr)"/>${T(cx + 40, cy + 378, 24, sp > 0.5 ? "la forza muove la membrana" : "le spire tagliano le linee di campo", { a: "middle", fill: C.copper, font: "Mono", w: 500 })}</g>`;
     // cavi verso l'oscilloscopio
     s += `<path d="M ${cx + 110} ${cy + 150} L ${cx + 110} ${cy + 300} L 1290 ${cy + 300}" fill="none" stroke="${C.copper}" stroke-width="4" opacity="${k(3) * 0.7}" stroke-dasharray="8 10" stroke-dashoffset="${(sp > 0.5 ? 1 : -1) * st * 60}"/>`;
     if (p.scope) s += scope(1290, 170, 540, 470, (tt) => sig(tt) * 0.9 * (p.amp ? p.amp(tt) : 1), st, { op: p.scope(st), eScale: 0.17, note: sp > 0.5 ? "segnale in ingresso" : "segnale in uscita" });

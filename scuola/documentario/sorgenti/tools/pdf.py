@@ -34,19 +34,19 @@ td, th {{ border: 1px solid #cfd8e3; padding: 5px 7px; vertical-align: top; text
 li {{ margin-bottom: 3px; font-size: 9.5pt; }}
 </style></head><body>
 <h1>INDUZIONE</h1><div class="sub">Il salvavita, il microfono e la chitarra elettrica — un documentario sulla legge di Faraday-Neumann</div>
-<div class="box"><b>Elaborato di Fisica.</b> Video documentario di {fmt(tot)} minuti (1920×1080) che spiega tre applicazioni dell'induzione elettromagnetica,
+<p style="font-size:12pt;margin:0 0 10px"><b>Maurizio Montini</b> · classe 5ª G · Elaborato di Fisica · 8 dicembre 2026</p><div class="box">Video documentario di {fmt(tot)} minuti (1920×1080) che spiega tre applicazioni dell'induzione elettromagnetica,
 collegando ogni esempio alla legge di Faraday-Neumann. Questo documento contiene la struttura del video, il testo completo della narrazione e le fonti delle immagini e dei filmati usati.</div>
 <h2>La legge di Faraday-Neumann</h2>
 <div class="f">Φ = B · S · cos θ &nbsp;&nbsp;&nbsp;&nbsp; ε = − N · ΔΦ / Δt</div>
 <p>Quando il flusso magnetico Φ attraverso un circuito cambia nel tempo, nel circuito nasce una forza elettromotrice indotta ε, proporzionale alla rapidità della variazione e al numero di spire N. Il segno meno indica che la corrente indotta si oppone alla variazione che l'ha prodotta. Il flusso può cambiare se cambia il campo B, la superficie S o l'orientamento θ.</p>
 <table><tr><th></th><th>Salvavita</th><th>Microfono dinamico</th><th>Chitarra elettrica</th></tr>
-<tr><td><b>Cosa fa cambiare il flusso</b></td><td>La differenza tra corrente di fase e di neutro (dispersione), alternata a 50 Hz</td><td>La bobina mobile che si muove nel campo del magnete, trascinata dal diaframma</td><td>La corda d'acciaio magnetizzata che vibra sopra il pickup</td></tr>
+<tr><td><b>Cosa fa cambiare il flusso</b></td><td>La differenza tra corrente di fase e di neutro (dispersione), alternata a 50 Hz (il verso si inverte 100 volte al secondo)</td><td>La bobina mobile che si muove nel campo del magnete, trascinata dal diaframma: le spire tagliano le linee di campo</td><td>La corda d'acciaio magnetizzata che vibra sopra il pickup</td></tr>
 <tr><td><b>Dove nasce la f.e.m.</b></td><td>Bobina di rilevazione avvolta sul toroide</td><td>Bobina mobile</td><td>Bobina del pickup (migliaia di spire)</td></tr>
-<tr><td><b>Risultato</b></td><td>Il relè apre il circuito (soglia 30 mA)</td><td>Segnale elettrico di pochi millivolt, copia dell'onda sonora</td><td>Segnale alla stessa frequenza della nota (es. La = 110 Hz)</td></tr>
+<tr><td><b>Risultato</b></td><td>Il relè apre il circuito (deve scattare entro 30 mA di dispersione)</td><td>Segnale elettrico di pochi millivolt, copia dell'onda sonora</td><td>Segnale alla stessa frequenza della nota (es. La = 110 Hz)</td></tr>
 <tr><td><b>Curiosità</b></td><td>Con una dispersione in corrente continua il flusso è costante: nessuna f.e.m.</td><td>L'altoparlante fa il contrario: corrente → movimento</td><td>L'humbucker annulla il ronzio a 50 Hz; con corde di nylon non c'è segnale</td></tr></table>
 <h2>Struttura e testo della narrazione</h2>{body}
 <h2>Fonti e licenze</h2>
-<p><b>Filmato d'archivio:</b> “Electromagnetism”, Carpenter-Goldman Laboratories (anni '20), Prelinger Archives su Internet Archive — pubblico dominio.</p>
+<p><b>Filmato d'archivio:</b> “Electromagnetism”, Carpenter-Goldman Laboratories, Prelinger Archives su Internet Archive — pubblico dominio.</p>
 <p><b>Fotografie</b> (tutte con licenza libera; nel video sono state modificate con ritagli, correzione del colore ed effetti):</p><ul>{cred}</ul>
 <p><b>Narrazione:</b> voce sintetica italiana (Piper TTS, voce “Paola”). <b>Musica ed effetti sonori:</b> generati appositamente per il video. <b>Caratteri:</b> Bebas Neue, Inter, Playfair Display, JetBrains Mono (SIL Open Font License). Schemi animati e grafica realizzati appositamente.</p>
 </body></html>"""

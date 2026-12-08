@@ -84,7 +84,7 @@ function clip(id, o = {}) {
       this.im = el("img", "ph", this.fr);
       this.sc = el("div", "fill", this.fr);
       const v = el("div", "fill", this.fr); v.style.background = "radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(20,10,0,.75) 100%)";
-      const tag = el("div", "lbl", root, "Filmato d'archivio · anni '20");
+      const tag = el("div", "lbl", root, "Filmato d'epoca · pubblico dominio");
       Object.assign(tag.style, { right: "64px", top: "56px", fontSize: "20px", color: "rgba(255,230,190,.8)" });
       if (o.label) this.lab = label(root, o.label);
       if (o.over) o.over.build(root);

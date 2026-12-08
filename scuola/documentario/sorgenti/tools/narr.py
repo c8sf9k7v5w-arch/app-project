@@ -9,7 +9,7 @@ except ImportError:
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAY = [("Faraday-Neumann", "Faraday-Nòiman"), ("Neumann", "Nòiman"), ("humbucker", "àmbaker"), ("pickup", "pìcap"),
-       ("Royal Institution", "ròial institiùscion")]
+       ("Royal Institution", "ròial institiùscion"), ("Ørsted", "Èrsted")]
 LEAD, GAP, TAIL = 0.9, 0.45, 1.1   # secondi
 
 voice = PiperVoice.load(os.path.join(ROOT, "voice/paola.onnx"))
