@@ -150,13 +150,13 @@
     "text": "Il corpo umano è molto sensibile alla corrente alternata. Pochi milliampere si sentono come una scossa. Intorno ai 10 milliampere i muscoli si contraggono, e non si riesce più a lasciare il filo. Oltre i 50 milliampere, il cuore può andare in fibrillazione.",
     "start": 23.29,
     "dur": 13.99,
-    "wav": "audio/user/salvavita1_02.wav"
+    "wav": "audio/user/salvavita1_02_new.wav"
    },
    {
     "text": "Per questo i salvavita delle nostre case devono scattare quando la dispersione raggiunge 30 milliampere, e spesso anche prima.",
     "start": 37.83,
     "dur": 7.12,
-    "wav": "audio/user/salvavita1_03.wav"
+    "wav": "audio/user/salvavita1_03_new.wav"
    }
   ],
   "dur": 46.05
@@ -275,11 +275,11 @@
     "text": "Dietro la griglia c'è una membrana sottilissima, il diaframma. Al diaframma è incollata una bobina di filo leggerissimo, chiamata bobina mobile.",
     "start": 0.9,
     "dur": 7.39,
-    "wav": "audio/user/microfono2_00_fix.wav"
+    "wav": "audio/user/microfono2_00_new.wav"
    },
    {
     "text": "La bobina è infilata in una fessura stretta di un magnete permanente, dove il campo magnetico è molto intenso.",
-    "start": 8.84,
+    "start": 9.29,
     "dur": 7.12,
     "wav": "audio/user/microfono2_01.wav"
    },
