@@ -144,7 +144,7 @@
     "text": "Il suo compito è uno solo: accorgersi se una parte della corrente sta scappando dove non dovrebbe, per esempio attraverso il corpo di una persona, e interrompere il circuito prima che sia troppo tardi.",
     "start": 11.39,
     "dur": 11.35,
-    "wav": "audio/user/salvavita1_01.wav"
+    "wav": "audio/user/salvavita1_01_fix.wav"
    },
    {
     "text": "Il corpo umano è molto sensibile alla corrente alternata. Pochi milliampere si sentono come una scossa. Intorno ai 10 milliampere i muscoli si contraggono, e non si riesce più a lasciare il filo. Oltre i 50 milliampere, il cuore può andare in fibrillazione.",
@@ -275,7 +275,7 @@
     "text": "Dietro la griglia c'è una membrana sottilissima, il diaframma. Al diaframma è incollata una bobina di filo leggerissimo, chiamata bobina mobile.",
     "start": 0.9,
     "dur": 7.39,
-    "wav": "audio/user/microfono2_00.wav"
+    "wav": "audio/user/microfono2_00_fix.wav"
    },
    {
     "text": "La bobina è infilata in una fessura stretta di un magnete permanente, dove il campo magnetico è molto intenso.",
@@ -432,7 +432,7 @@
     "text": "Un interruttore che salva vite. Un microfono che cattura la voce. Una chitarra che riempie uno stadio.",
     "start": 0.9,
     "dur": 5.94,
-    "wav": "audio/user/finale_00.wav"
+    "wav": "audio/user/finale_00_fix.wav"
    },
    {
     "text": "Tre oggetti diversissimi, e una sola legge: quando il flusso magnetico cambia, nasce una forza elettromotrice.",
@@ -454,6 +454,6 @@
   "chapter": "",
   "start": 545.64,
   "lines": [],
-  "dur": 36.0
+  "dur": 10.0
  }
 ]
